@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AhorraReto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+}
+
+header{
+    background:#22c55e;
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:500;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#15803d;
+}
+
+.challenge{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.btn{
+    background:#22c55e;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.btn:hover{
+    background:#15803d;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h3{
+    color:#22c55e;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+}
+
+.badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.badge{
+    background:#dcfce7;
+    color:#166534;
+    padding:10px;
+    border-radius:10px;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.progress-bar{
+    width:80%;
+    height:100%;
+    background:#22c55e;
+}
+
+footer{
+    margin-top:40px;
+    text-align:center;
+    padding:20px;
+    color:#666;
+}
+
+.dark{
+    background:#111827;
+    color:white;
+}
+
+.dark .card{
+    background:#1f2937;
+    color:white;
+}
+
+.dark input,
+.dark select{
+    background:#374151;
+    color:white;
+    border:none;
+}
+
+.dark table{
+    color:white;
+}
+
+.toggle{
+    background:white;
+    color:#22c55e;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💰 AhorraReto</div>
+
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Retos</a>
+        <a href="#">Gastos</a>
+        <a href="#">Perfil</a>
+    </nav>
+
+    <button class="toggle" onclick="toggleDark()">
+        🌙 Modo Oscuro
+    </button>
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card">
+<h2>🎯 Reto del Día</h2>
+
+<p class="challenge">
+No compres bebidas fuera de casa.
+</p>
+
+<p>Ahorro potencial: <b>S/ 8</b></p>
+
+<button class="btn" onclick="completeChallenge()">
+Completar reto
+</button>
+
+<p id="challengeStatus"></p>
+</div>
+
+<div class="card">
+<h2>📈 Resumen</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h3>S/320</h3>
+<p>Ahorrado</p>
+</div>
+
+<div class="stat">
+<h3>S/780</h3>
+<p>Gastos</p>
+</div>
+
+<div class="stat">
+<h3>80%</h3>
+<p>Meta</p>
+</div>
+
+</div>
+
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🔥 Racha</h2>
+<h1>12 días</h1>
+<p>¡Sigue así!</p>
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h2>💸 Registrar gasto</h2>
+
+<div class="form-group">
+<input type="number" id="amount" placeholder="Monto">
+</div>
+
+<div class="form-group">
+<select id="category">
+<option>Comida</option>
+<option>Transporte</option>
+<option>Entretenimiento</option>
+<option>Educación</option>
+<option>Otros</option>
+</select>
+</div>
+
+<button class="btn" onclick="addExpense()">
+Agregar gasto
+</button>
+
+<table>
+<thead>
+<tr>
+<th>Monto</th>
+<th>Categoría</th>
+</tr>
+</thead>
+
+<tbody id="expenseTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="card">
+<h2>🏆 Insignias</h2>
+
+<div class="badges">
+<div class="badge">🔥 7 días</div>
+<div class="badge">💰 S/100 ahorrados</div>
+<div class="badge">🎯 30 retos</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>👤 Perfil</h2>
+
+<h3>Usuario</h3>
+
+<p>Nivel:</p>
+<h2>Maestro del Ahorro</h2>
+
+<p>Ahorro total:</p>
+<h2>S/ 2,540</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 AhorraReto - Controla tus gastos y mejora tus hábitos financieros.
+</footer>
+
+<script>
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function completeChallenge(){
+document.getElementById("challengeStatus").innerHTML =
+"✅ ¡Reto completado!";
+}
+
+function addExpense(){
+
+let amount =
+document.getElementById("amount").value;
+
+let category =
+document.getElementById("category").value;
+
+if(amount === ""){
+alert("Ingresa un monto");
+return;
+}
+
+let row =
+`
+<tr>
+<td>S/ ${amount}</td>
+<td>${category}</td>
+</tr>
+`;
+
+document
+.getElementById("expenseTable")
+.innerHTML += row;
+
+document.getElementById("amount").value="";
+}
+
+</script>
+
+</body>
+</html>
